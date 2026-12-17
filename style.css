@@ -1,0 +1,673 @@
+:root {
+    --bg: #f8f6f0;
+    --surface: #fff;
+    --text: #38342f;
+    --muted: #766d62;
+    --border: #e7e1d7;
+    --accent: #92764e;
+    --size: 16px
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR','Malgun Gothic',sans-serif;
+    line-height: 1.8
+}
+
+body.dark {
+    --bg: #18191b;
+    --surface: #242527;
+    --text: #eee9e2;
+    --muted: #bcb4aa;
+    --border: #424244;
+    color-scheme: dark
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border)
+}
+
+.brand {
+    max-width: 900px;
+    margin: auto;
+    padding: 16px 20px;
+    font-size: 22px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+nav {
+    display: flex;
+    overflow: auto;
+    max-width: 900px;
+    margin: auto
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px
+}
+
+nav button {
+    flex: 1 0 auto;
+    border: 0;
+    border-radius: 0;
+    padding: 14px 18px;
+    color: var(--muted);
+    border-bottom: 3px solid transparent
+}
+
+nav button.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    font-weight: bold
+}
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 16px
+}
+
+.tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 16px
+}
+
+.hero {
+    text-align: center;
+    padding: 0 16px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    margin-bottom: 22px
+}
+
+.hero b {
+    font-size: 44px;
+    color: var(--accent)
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 30px
+}
+
+.hero small {
+    letter-spacing: 2px;
+    color: var(--accent)
+}
+
+article {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px;
+    margin: 18px 0;
+    box-shadow: 0 5px 24px #00000008
+}
+
+h2 {
+    color: var(--accent);
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 8px 0 20px;
+    white-space: pre-line;
+    word-break: keep-all
+}
+
+.text {
+    white-space: pre-wrap;
+    font-size: var(--size);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    line-height: 2
+}
+
+.badge,.meditation {
+    background: color-mix(in srgb,var(--accent) 12%,var(--surface));
+    color: var(--accent);
+    padding: 8px 14px;
+    border-radius: 10px
+}
+
+.badge {
+    display: inline-block;
+    font-size: 13px
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px
+}
+
+.chips button {
+    font-size: 16px
+}
+
+.note {
+    color: var(--muted);
+    font-size: 16px;
+    white-space: pre-line
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted)
+}
+
+#top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px
+}
+
+dialog {
+    max-width: min(90vw,650px);
+    max-height: 85vh;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px
+}
+
+dialog::backdrop {
+    background: #0008
+}
+
+#close {
+    float: right
+}
+
+button:focus-visible {
+    outline: 2px solid var(--accent)
+}
+
+@media(max-width: 600px) {
+    article {
+        padding:20px
+    }
+
+    nav button {
+        font-size: 16px;
+        padding: 12px
+    }
+
+    .brand {
+        font-size: 19px
+    }
+
+    .hero h1 {
+        font-size: 26px
+    }
+}
+
+/* ===== 접근성 모드 ===== */
+[hidden] {
+    display: none!important
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px
+}
+
+.brand button {
+    font-size: 15px;
+    font-weight: normal
+}
+
+.icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%
+}
+
+body:not(.dark) #theme.icon-btn {
+    padding-right: 4px
+}
+
+.a11y-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 20px
+}
+
+.a11y-btn[aria-expanded=true] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
+#a11y {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 16px;
+    width: min(340px,calc(100vw - 32px));
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 8px 18px;
+    box-shadow: 0 12px 36px #0003
+}
+
+#a11y .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0
+}
+
+#a11y .row+.row {
+    border-top: 1px solid var(--border)
+}
+
+#a11y .lbl {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.4
+}
+
+#a11y .lbl small {
+    display: block;
+    font-weight: normal;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px
+}
+
+#a11y .ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+#sizeval {
+    min-width: 46px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--muted)
+}
+
+.ghost {
+    font-size: 13px;
+    padding: 6px 10px
+}
+
+.switch {
+    flex: none;
+    width: 52px;
+    height: 30px;
+    padding: 0;
+    border-radius: 15px;
+    position: relative;
+    background: var(--border)
+}
+
+.switch .sw {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #0004;
+    transition: transform .25s
+}
+
+.switch[aria-checked=true] {
+    background: var(--accent);
+    border-color: var(--accent)
+}
+
+.switch[aria-checked=true] .sw {
+    transform: translateX(22px)
+}
+
+/* ===== 한 줄씩 텍스트 리빌 ===== */
+.text {
+    white-space: normal
+}
+
+.ln {
+    display: block;
+    white-space: pre-wrap;
+    transition: color .6s ease,opacity .6s ease,transform .6s ease
+}
+
+.ln.gap {
+    height: 2em
+}
+
+body.reveal main .text .ln:not(.seen) {
+    opacity: .28;
+    transform: translateY(8px)
+}
+
+body.reveal main .text .ln.seen {
+    opacity: 1;
+    transform: none
+}
+
+body.reveal main .text .ln.seen.focus {
+    color: color-mix(in srgb,var(--accent) 75%,var(--text))
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ln,.switch .sw {
+        transition: none!important;
+        transform: none!important
+    }
+}
+
+@media(max-width: 600px) {
+    #a11y {
+        right:12px
+    }
+
+    .a11y-btn {
+        padding: 0 11px
+    }
+}
+
+/* 원문 서식 */
+.note.red {
+    color: #9c0b0b;
+}
+
+body.dark .note.red {
+    color: #ff7b7b
+}
+
+.ln u {
+    text-underline-offset: 5px
+}
+
+/* ===== 글자 크기 % 연동: 본문과 안내 글자를 --scale 비율로 확대/축소, 버튼은 기본 크기 고정 ===== */
+:root {
+    --scale: 1
+}
+
+.note {
+    font-size: 16px
+}
+
+.badge {
+    font-size: 13px;
+    padding: 8px 14px
+}
+
+.meditation {
+    font-size: 16px;
+    padding: 8px 14px
+}
+
+.chips {
+    gap: 8px;
+    margin-top: 20px
+}
+
+.chips button {
+    font-size: 16px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    line-height: 1.5
+}
+
+h2 {
+    font-size: calc(21px*var(--scale))
+}
+
+.hero h1 {
+    font-size: calc(30px*var(--scale))
+}
+
+.hero small {
+    font-size: 13px
+}
+
+.hero b {
+    font-size: calc(44px*var(--scale))
+}
+
+footer {
+    font-size: calc(16px*var(--scale))
+}
+
+nav button {
+    font-size: 16px
+}
+
+#close {
+    font-size: 16px
+}
+
+@media(max-width: 600px) {
+    nav button {
+        font-size:16px
+    }
+
+    .hero h1 {
+        font-size: calc(26px*var(--scale))
+    }
+}
+
+/* ===== 기도문 아코디언 ===== */
+.accs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 20px
+}
+
+.acc {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden
+}
+
+.acc[open] {
+    background: color-mix(in srgb,var(--accent) 5%,var(--surface));
+    border-color: var(--accent)
+}
+
+.acc summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: bold
+}
+
+.acc summary::-webkit-details-marker {
+    display: none
+}
+
+.acc summary::after {
+    content: "";
+    flex: none;
+    width: .5em;
+    height: .5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform .25s
+}
+
+.acc[open] summary {
+    color: var(--accent);
+    border-bottom: 1px solid var(--border)
+}
+
+.acc[open] summary::after {
+    transform: rotate(-135deg)
+}
+
+.acc summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px
+}
+
+.acc>.note {
+    margin: 14px 18px 0
+}
+
+.acc .text {
+    padding: 14px 18px 18px
+}
+
+body.reveal main .acc .text .ln:not(.seen) {
+    opacity: 1;
+    transform: none
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .acc summary::after {
+        transition: none
+    }
+}
+
+/* ===== 바탕화면 저장 ===== */
+#saveDlg {
+    width: min(92vw,460px)
+}
+
+#saveDlg h2 {
+    margin: 0 0 14px;
+    font-size: 20px
+}
+
+#saveDlg::backdrop {
+    background: #0008
+}
+
+.linkrow {
+    display: flex;
+    gap: 8px
+}
+
+.linkrow input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text)
+}
+
+.linkrow button,.save-actions button {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 15px
+}
+
+.save-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 4px
+}
+
+.save-actions:not(:has(button:not([hidden]))) {
+    display: none
+}
+
+.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff
+}
+
+#saveSteps {
+    padding-left: 22px;
+    margin: 14px 0 8px;
+    font-size: 15px;
+    line-height: 1.8
+}
+
+#saveMsg {
+    min-height: 1.5em;
+    margin: 4px 0 8px;
+    color: var(--accent);
+    font-size: 16px
+}
+
+@media(max-width: 600px) {
+    #saveBtn .btn-label {
+        display:none
+    }
+
+    #saveBtn {
+        width: 40px;
+        padding: 0;
+        justify-content: center
+    }
+}
+
+/* ===== 기본 글자 크기 ===== */
+:root {
+    --size: 16px
+}
+
+p.note.red {
+    font-size: calc(16px * var(--scale))
+}
+
+.note {
+    font-size: calc(16px * var(--scale))
+}

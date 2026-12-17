@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가톨릭 기도서</title>
+<link rel="canonical" href="https://geulrara.github.io/catholic-prayer/">
+<meta name="theme-color" content="#92764e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="기도서">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>✝　가톨릭 기도서</span>
+    <span class="actions">
+      <button id="theme" class="icon-btn" aria-label="다크 모드로 변경">🌙︎</button>
+      <button id="a11yBtn" class="a11y-btn" aria-expanded="false" aria-controls="a11y">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 5.5M12 15l3.5 5.5"/></svg>
+        접근성
+      </button>
+      <button id="saveBtn" class="a11y-btn" aria-label="바탕화면에 저장">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v6M9 10.5l3 3 3-3M8 21h8"/></svg>
+        <span class="btn-label">바탕화면 저장</span>
+      </button>
+    </span>
+  </div>
+  <nav id="tabs"></nav>
+
+  <section id="a11y" hidden aria-label="접근성 설정">
+    <div class="row">
+      <span class="lbl">글자 크기</span>
+      <span class="ctrl">
+        <button id="minus" class="icon-btn" aria-label="글자 작게">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg>
+        </button>
+        <output id="sizeval" aria-live="polite">100%</output>
+        <button id="plus" class="icon-btn" aria-label="글자 크게">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg>
+        </button>
+        <button id="reset" class="ghost">기본</button>
+      </span>
+    </div>
+    <div class="row">
+      <span class="lbl">다크 모드</span>
+      <button id="themeSwitch" class="switch" role="switch" aria-checked="false" aria-label="다크 모드"><span class="sw"></span></button>
+    </div>
+    <div class="row">
+      <span class="lbl">한 줄씩 읽기 강조<small>스크롤하면 기도문이 한 줄씩 나타납니다</small></span>
+      <button id="revealSwitch" class="switch" role="switch" aria-checked="true" aria-label="한 줄씩 읽기 강조"><span class="sw"></span></button>
+    </div>
+  </section>
+</header>
+
+<main>
+  <div id="page"></div>
+</main>
+
+<footer>✝<br>성부와 성자와 성령의 이름으로. 아멘.</footer>
+<button id="top" aria-label="맨 위로">↑</button>
+<dialog id="saveDlg" aria-labelledby="saveTitle">
+  <h2 id="saveTitle">바탕화면에 저장</h2>
+  <div class="linkrow"><input id="siteUrl" type="text" readonly aria-label="사이트 주소" value="https://geulrara.github.io/catholic-prayer/"><button id="copyBtn">링크 복사</button></div>
+  <div class="save-actions">
+    <button id="extBtn" class="primary" hidden>기본 브라우저로 열기</button>
+    <button id="installBtn" class="primary" hidden>앱으로 설치</button>
+    <button id="fileBtn" class="primary" hidden>바로가기 파일 받기</button>
+  </div>
+  <ol id="saveSteps"></ol>
+  <p id="saveMsg" role="status"></p>
+  <button id="saveClose" class="ghost">닫기</button>
+</dialog>
+</body>
+</html>
