@@ -224,12 +224,26 @@ async function loadPrayerTabs(){
 loadPrayerTabs();
 openFirstAccordions();
 
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.error('앱 설치 준비에 실패했습니다.',error)));
+
+let installStatusTimer;
+function showMobileInstallHelp(){
+  const status=$('installStatus');
+  status.textContent=isIOS?'Safari 공유 메뉴에서 "홈 화면에 추가"를 선택해 주세요.':'브라우저 메뉴에서 "홈 화면에 추가" 또는 "앱 설치"를 선택해 주세요.';
+  status.hidden=false;
+  clearTimeout(installStatusTimer);
+  installStatusTimer=setTimeout(()=>{status.hidden=true},6000);
+}
+
 async function saveShortcutDirect(){
   if(isMobile){
-    if(!installEvt)return;
-    installEvt.prompt();
-    try{await installEvt.userChoice}catch{}
-    installEvt=null;
+    if(installEvt){
+      installEvt.prompt();
+      try{await installEvt.userChoice}catch{}
+      installEvt=null;
+    }else{
+      showMobileInstallHelp();
+    }
     return;
   }
   const name=isMac?'가톨릭 기도서.webloc':'가톨릭 기도서.url';

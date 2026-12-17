@@ -228,6 +228,23 @@ footer .contact-btn:focus-visible {
     color: var(--surface)
 }
 
+.install-status {
+    position: fixed;
+    z-index: 10;
+    right: 20px;
+    bottom: 78px;
+    max-width: min(calc(100vw - 40px), 420px);
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+    font-size: calc(16px*var(--scale));
+    line-height: 1.5
+}
+
 #top {
     position: fixed;
     bottom: 20px;
