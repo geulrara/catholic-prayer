@@ -20,7 +20,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="기도서">
 <link rel="stylesheet" href="style.css">
-<script defer src="script.js?v=20261217"></script>
+<script defer src="script.js?v=20261218"></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,7 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 5.5M12 15l3.5 5.5"/></svg>
         접근성
       </button>
-      <button id="saveBtn" class="a11y-btn" aria-label="바탕화면에 저장" hidden>
+      <button id="saveBtn" class="a11y-btn" aria-label="바탕화면에 저장" aria-expanded="false" aria-controls="installSheet" hidden>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 7v6M9 10.5l3 3 3-3M8 21h8"/></svg>
         <span class="btn-label">바탕화면 저장</span>
       </button>
@@ -74,7 +74,16 @@
   <br>
   <a class="contact-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com&amp;su=%EA%B0%80%ED%86%A8%EB%A6%AD%20%EA%B8%B0%EB%8F%84%EC%84%9C%20%EB%AC%B8%EC%9D%98" target="_blank" rel="noopener">문의하기</a>
 </footer>
-<p id="installStatus" class="install-status" role="status" aria-live="polite" hidden></p>
+<aside id="installSheet" class="install-sheet" aria-label="바탕화면 저장 안내" aria-hidden="true">
+  <div class="install-sheet-head">
+    <strong id="installTitle" class="install-sheet-title">홈 화면에 추가</strong>
+    <button id="installClose" class="install-sheet-close" type="button" aria-label="안내 닫기">닫기</button>
+  </div>
+  <p id="installStatus" class="install-sheet-desc" role="status" aria-live="polite"></p>
+  <div id="installActions" class="install-sheet-actions">
+    <button id="installActionBtn" class="install-sheet-btn" type="button" hidden></button>
+  </div>
+</aside>
 <button id="top" aria-label="맨 위로">↑</button>
 </body>
 </html>

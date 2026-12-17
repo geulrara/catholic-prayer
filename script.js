@@ -159,8 +159,8 @@ $('tabs').setAttribute('role','tablist');$('tabs').onclick=e=>{if(e.target.datas
 const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua),isMobile=isIOS||isAndroid,isMac=!isMobile&&/Mac/.test(navigator.platform||ua);
 let installEvt=null;const inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('saveBtn').hidden=!isMobile||standalone;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
-addEventListener('appinstalled',()=>{installEvt=null});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if($('installSheet')?.classList.contains('open'))openInstallSheet()});
+addEventListener('appinstalled',()=>{installEvt=null;$('saveBtn').hidden=true;closeInstallSheet()});
 $('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});function setupReveal(){
 io1&&io1.disconnect();io2&&io2.disconnect();
 if(!reveal||!('IntersectionObserver' in window)){document.body.classList.remove('reveal');return}
@@ -173,7 +173,11 @@ $('revealSwitch').onclick=()=>setReveal(!reveal);$('revealSwitch').setAttribute(
 const panel=$('a11y'),pbtn=$('a11yBtn');function togglePanel(o){panel.hidden=!o;pbtn.setAttribute('aria-expanded',o)}
 pbtn.onclick=e=>{e.stopPropagation();togglePanel(panel.hidden)};
 document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!pbtn.contains(e.target))togglePanel(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){togglePanel(false);pbtn.focus()}});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!panel.hidden){togglePanel(false);pbtn.focus()}
+  if($('installSheet')?.classList.contains('open')){closeInstallSheet();$('saveBtn').focus()}
+});
 font(size);render(Math.max(0,Math.min(5,Number(get('tab',0))||0)),false);
 const defaultFontSize=16,adjustFont=n=>{font(n);document.documentElement.style.setProperty('--scale',size/defaultFontSize);$('sizeval').textContent=Math.round(size/defaultFontSize*100)+'%'};
 const savedSize=get('size','');if(!savedSize)size=defaultFontSize;adjustFont(size);
@@ -217,23 +221,67 @@ openFirstAccordions();
 
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>console.error('앱 설치 준비에 실패했습니다.',error)));
 
-let installStatusTimer;
-function showMobileInstallHelp(){
-  const status=$('installStatus');
-  status.textContent=isIOS?'Safari 공유 메뉴에서 "홈 화면에 추가"를 선택해 주세요.':'브라우저 메뉴에서 "홈 화면에 추가" 또는 "앱 설치"를 선택해 주세요.';
-  status.hidden=false;
-  clearTimeout(installStatusTimer);
-  installStatusTimer=setTimeout(()=>{status.hidden=true},6000);
+function setInstallSheetOpen(open){
+  const sheet=$('installSheet');
+  if(!sheet)return;
+  sheet.classList.toggle('open',open);
+  sheet.setAttribute('aria-hidden',String(!open));
+  $('saveBtn').setAttribute('aria-expanded',String(open));
+  document.body.classList.toggle('sheet-open',open);
 }
 
-async function saveShortcutDirect(){
-  if(!isMobile||standalone)return;
+function closeInstallSheet(){
+  setInstallSheetOpen(false);
+}
+
+function openInstallSheet(){
+  const title=$('installTitle'),status=$('installStatus'),actionBtn=$('installActionBtn');
+  actionBtn.hidden=true;
+  actionBtn.onclick=null;
   if(installEvt){
-    installEvt.prompt();
-    try{await installEvt.userChoice}catch{}
-    installEvt=null;
+    title.textContent='홈 화면에 추가';
+    status.textContent='바탕화면(홈 화면)에 추가하면 앱처럼 바로 기도서를 열 수 있습니다.';
+    actionBtn.textContent='홈 화면에 추가';
+    actionBtn.hidden=false;
+    actionBtn.onclick=async()=>{
+      if(!installEvt)return;
+      const evt=installEvt;
+      installEvt=null;
+      evt.prompt();
+      try{await evt.userChoice}catch{}
+      closeInstallSheet();
+    };
+  }else if(inApp){
+    title.textContent='기본 브라우저에서 열기';
+    status.textContent='앱 내 브라우저에서는 설치할 수 없습니다. Safari 또는 Chrome에서 다시 열어 주세요.';
+    actionBtn.hidden=false;
+    if(/KAKAOTALK/i.test(ua)||isAndroid){
+      actionBtn.textContent='기본 브라우저로 열기';
+      actionBtn.onclick=()=>{
+        location.href=/KAKAOTALK/i.test(ua)
+          ?'kakaotalk://web/openExternal?url='+encodeURIComponent(SITE)
+          :'intent://'+SITE.replace('https://','')+'#Intent;scheme=https;end';
+      };
+    }else{
+      actionBtn.textContent='사이트 주소 복사';
+      actionBtn.onclick=async()=>{
+        try{await navigator.clipboard.writeText(SITE)}catch{}
+        status.textContent='주소를 복사했습니다. Safari 또는 Chrome 주소창에 붙여넣어 열어 주세요.';
+      };
+    }
   }else{
-    showMobileInstallHelp();
+    title.textContent='홈 화면에 추가';
+    status.textContent=isIOS
+      ?'Safari 하단 공유 버튼(□↑)을 누른 뒤 "홈 화면에 추가"를 선택해 주세요.'
+      :'브라우저 메뉴에서 "홈 화면에 추가" 또는 "앱 설치"를 선택해 주세요.';
   }
+  setInstallSheetOpen(true);
+}
+
+function saveShortcutDirect(){
+  if(!isMobile||standalone)return;
+  if($('installSheet').classList.contains('open'))closeInstallSheet();
+  else openInstallSheet();
 }
 $('saveBtn').onclick=saveShortcutDirect;
+$('installClose').onclick=closeInstallSheet;
