@@ -159,17 +159,8 @@ $('tabs').setAttribute('role','tablist');$('tabs').onclick=e=>{if(e.target.datas
 const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua),isMobile=isIOS||isAndroid,isMac=!isMobile&&/Mac/.test(navigator.platform||ua);
 let installEvt=null;const inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('saveBtn').hidden=!isMobile||standalone;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').hidden=false});
-addEventListener('appinstalled',()=>{installEvt=null;$('installBtn').hidden=true;$('saveMsg').textContent='설치되었습니다.'});
-const steps=isIOS?['Safari에서 이 페이지를 엽니다.','하단의 공유 버튼을 누릅니다.','"홈 화면에 추가"를 선택하고 "추가"를 누릅니다.']:isAndroid?['Chrome 오른쪽 위의 메뉴(⋮)를 엽니다.','"홈 화면에 추가" 또는 "앱 설치"를 누릅니다.','"추가" 또는 "설치"를 눌러 마칩니다.']:['"바로가기 파일 받기"로 저장한 파일을 바탕화면으로 옮기면, 더블클릭으로 이 사이트가 열립니다.','앱처럼 쓰려면 Chrome은 메뉴 > 저장 및 공유 > 바로가기 만들기, Edge는 메뉴 > 앱 > 이 사이트를 앱으로 설치를 선택합니다.'];
-function openSave(){const ol=$('saveSteps');ol.textContent='';(inApp?['지금은 앱 안의 브라우저라 저장이 되지 않습니다. 아래 "기본 브라우저로 열기"를 눌러 Safari 또는 Chrome에서 다시 연 뒤 저장해 주세요.']:FILE_OK||isMobile?steps:steps.slice(1)).forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.appendChild(li)});$('fileBtn').hidden=isMobile||!FILE_OK||inApp;$('extBtn').hidden=!inApp;$('fileBtn').textContent=isMac?'바로가기 파일 받기 (.webloc)':'바로가기 파일 받기 (.url)';$('installBtn').hidden=!installEvt||inApp;$('saveMsg').textContent='';$('saveDlg').showModal()}
-$('saveBtn').onclick=openSave;$('saveClose').onclick=()=>$('saveDlg').close();$('saveDlg').addEventListener('click',e=>{if(e.target===$('saveDlg'))$('saveDlg').close()});
-$('installBtn').onclick=async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch{}installEvt=null;$('installBtn').hidden=true};
-$('copyBtn').onclick=async()=>{const i=$('siteUrl');try{await navigator.clipboard.writeText(SITE)}catch{i.select();try{document.execCommand('copy')}catch{}}$('saveMsg').textContent='링크를 복사했습니다.'};
-$('extBtn').onclick=()=>{location.href=/KAKAOTALK/i.test(ua)?'kakaotalk://web/openExternal?url='+encodeURIComponent(SITE):isAndroid?'intent://'+SITE.replace('https://','')+'#Intent;scheme=https;end':SITE};
-$('fileBtn').onclick=async()=>{const name=isMac?'가톨릭 기도서.webloc':'가톨릭 기도서.url',data=isMac?'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+SITE+'</string></dict></plist>\n':'[InternetShortcut]\r\nURL='+SITE+'\r\n';
-if(window.showSaveFilePicker){try{const fh=await showSaveFilePicker({suggestedName:name,startIn:'desktop',types:[{description:isMac?'웹 위치 파일':'인터넷 바로가기',accept:{'application/octet-stream':[isMac?'.webloc':'.url']}}]});const wr=await fh.createWritable();await wr.write(data);await wr.close();$('saveMsg').textContent='바로가기를 저장했습니다. 바탕화면에 저장했는지 확인해 주세요.';return}catch(e){if(e&&e.name==='AbortError')return}}
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);$('saveMsg').textContent='파일을 저장한 뒤 바탕화면으로 옮겨 주세요.'};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('appinstalled',()=>{installEvt=null});
 $('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});function setupReveal(){
 io1&&io1.disconnect();io2&&io2.disconnect();
 if(!reveal||!('IntersectionObserver' in window)){document.body.classList.remove('reveal');return}
