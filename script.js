@@ -158,7 +158,7 @@ function render(i,scroll=true){active=i;theme();$('tabs').innerHTML=names.map((n
 $('tabs').setAttribute('role','tablist');$('tabs').onclick=e=>{if(e.target.dataset.tab!==undefined)render(Number(e.target.dataset.tab))};$('theme').onclick=$('themeSwitch').onclick=()=>{dark=!dark;theme()};function font(n){size=Math.max(14,Math.min(30,n));document.documentElement.style.setProperty('--size',size+'px');document.documentElement.style.setProperty('--scale',size/18);$('sizeval').textContent=Math.round(size/18*100)+'%';$('minus').disabled=size<=14;$('plus').disabled=size>=30;save('size',size)}$('minus').onclick=()=>font(size-2);$('plus').onclick=()=>font(size+2);$('reset').onclick=()=>font(18);$('page').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('acc')&&d.open)d.parentElement.querySelectorAll('details.acc[open]').forEach(o=>{if(o!==d)o.open=false})},true);const SITE='https://geulrara.github.io/catholic-prayer/',FILE_OK=true;
 const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua),isMobile=isIOS||isAndroid,isMac=!isMobile&&/Mac/.test(navigator.platform||ua);
 let installEvt=null;const inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('saveBtn').hidden=true;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('saveBtn').hidden=!isMobile||standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('installBtn').hidden=false});
 addEventListener('appinstalled',()=>{installEvt=null;$('installBtn').hidden=true;$('saveMsg').textContent='설치되었습니다.'});
 const steps=isIOS?['Safari에서 이 페이지를 엽니다.','하단의 공유 버튼을 누릅니다.','"홈 화면에 추가"를 선택하고 "추가"를 누릅니다.']:isAndroid?['Chrome 오른쪽 위의 메뉴(⋮)를 엽니다.','"홈 화면에 추가" 또는 "앱 설치"를 누릅니다.','"추가" 또는 "설치"를 눌러 마칩니다.']:['"바로가기 파일 받기"로 저장한 파일을 바탕화면으로 옮기면, 더블클릭으로 이 사이트가 열립니다.','앱처럼 쓰려면 Chrome은 메뉴 > 저장 및 공유 > 바로가기 만들기, Edge는 메뉴 > 앱 > 이 사이트를 앱으로 설치를 선택합니다.'];
@@ -236,33 +236,13 @@ function showMobileInstallHelp(){
 }
 
 async function saveShortcutDirect(){
-  if(isMobile){
-    if(installEvt){
-      installEvt.prompt();
-      try{await installEvt.userChoice}catch{}
-      installEvt=null;
-    }else{
-      showMobileInstallHelp();
-    }
-    return;
+  if(!isMobile||standalone)return;
+  if(installEvt){
+    installEvt.prompt();
+    try{await installEvt.userChoice}catch{}
+    installEvt=null;
+  }else{
+    showMobileInstallHelp();
   }
-  const name=isMac?'가톨릭 기도서.webloc':'가톨릭 기도서.url';
-  const data=isMac?'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+SITE+'</string></dict></plist>\n':'[InternetShortcut]\r\nURL='+SITE+'\r\nIconFile='+SITE+'icons/icon-192.png\r\nIconIndex=0\r\n';
-  const type=isMac?'application/x-webloc':'application/octet-stream';
-  if(window.showSaveFilePicker){
-    try{
-      const handle=await window.showSaveFilePicker({suggestedName:name,startIn:'desktop',types:[{description:isMac?'웹 위치 파일':'Windows 인터넷 바로가기',accept:{[type]:[isMac?'.webloc':'.url']}}]});
-      const writable=await handle.createWritable();
-      await writable.write(new Blob([data],{type}));
-      await writable.close();
-      return;
-    }catch(error){
-      if(error&&error.name==='AbortError')return;
-    }
-  }
-  const a=document.createElement('a');
-  a.href=isMac?'data:'+type+';charset=utf-8,'+encodeURIComponent(data):'./가톨릭%20기도서.url';
-  if(isMac)a.download=name;
-  document.body.appendChild(a);a.click();a.remove();
 }
 $('saveBtn').onclick=saveShortcutDirect;

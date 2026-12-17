@@ -5,7 +5,6 @@ const APP_SHELL=[
   './style.css',
   './script.js',
   './manifest.webmanifest',
-  './가톨릭 기도서.url',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
