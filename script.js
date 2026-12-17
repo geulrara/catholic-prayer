@@ -262,7 +262,7 @@ async function saveShortcutDirect(){
   }
   const a=document.createElement('a');
   a.href=isMac?'data:'+type+';charset=utf-8,'+encodeURIComponent(data):'./가톨릭%20기도서.url';
-  a.download=name;
+  if(isMac)a.download=name;
   document.body.appendChild(a);a.click();a.remove();
 }
 $('saveBtn').onclick=saveShortcutDirect;

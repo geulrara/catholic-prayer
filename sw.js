@@ -1,4 +1,4 @@
-const CACHE_NAME='catholic-prayer-v2';
+const CACHE_NAME='catholic-prayer-v3';
 const APP_SHELL=[
   './',
   './index.html',
