@@ -248,7 +248,7 @@ async function saveShortcutDirect(){
   }
   const name=isMac?'가톨릭 기도서.webloc':'가톨릭 기도서.url';
   const data=isMac?'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+SITE+'</string></dict></plist>\n':'[InternetShortcut]\r\nURL='+SITE+'\r\nIconFile='+SITE+'icons/icon-192.png\r\nIconIndex=0\r\n';
-  const type=isMac?'application/x-webloc':'application/x-mswinurl';
+  const type=isMac?'application/x-webloc':'application/octet-stream';
   if(window.showSaveFilePicker){
     try{
       const handle=await window.showSaveFilePicker({suggestedName:name,startIn:'desktop',types:[{description:isMac?'웹 위치 파일':'Windows 인터넷 바로가기',accept:{[type]:[isMac?'.webloc':'.url']}}]});
@@ -261,7 +261,7 @@ async function saveShortcutDirect(){
     }
   }
   const a=document.createElement('a');
-  a.href='data:'+type+';charset=utf-8,'+encodeURIComponent(data);
+  a.href=isMac?'data:'+type+';charset=utf-8,'+encodeURIComponent(data):'./가톨릭%20기도서.url';
   a.download=name;
   document.body.appendChild(a);a.click();a.remove();
 }
