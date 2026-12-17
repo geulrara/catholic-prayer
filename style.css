@@ -5,6 +5,7 @@
     --muted: #766d62;
     --border: #e7e1d7;
     --accent: #92764e;
+    --tab-scroll-thumb: #b6aea1;
     --size: 16px
 }
 
@@ -26,6 +27,7 @@ body.dark {
     --text: #eee9e2;
     --muted: #bcb4aa;
     --border: #424244;
+    --tab-scroll-thumb: #706d69;
     color-scheme: dark
 }
 
@@ -52,7 +54,31 @@ nav {
     display: flex;
     overflow: auto;
     max-width: 900px;
-    margin: auto
+    margin: auto;
+    background: transparent;
+    scrollbar-color: var(--tab-scroll-thumb) transparent;
+    scrollbar-width: thin
+}
+
+#tabs::-webkit-scrollbar {
+    height: 8px;
+    background: transparent
+}
+
+#tabs::-webkit-scrollbar-track {
+    background: transparent
+}
+
+#tabs::-webkit-scrollbar-thumb {
+    background: var(--tab-scroll-thumb);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box
+}
+
+#tabs::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+    background-clip: padding-box
 }
 
 button {
@@ -178,6 +204,28 @@ footer {
     text-align: center;
     padding: 35px;
     color: var(--muted)
+}
+
+footer .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    padding: 8px 18px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    font-size: calc(16px*var(--scale));
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color .2s ease, color .2s ease
+}
+
+footer .contact-btn:hover,
+footer .contact-btn:focus-visible {
+    background: var(--accent);
+    color: var(--surface)
 }
 
 #top {
