@@ -155,10 +155,26 @@ const $=id=>document.getElementById(id), get=(k,d)=>{try{return localStorage.get
 const text=t=>`<div class="text">${String(t).split('\n').map(l=>l.trim()?`<span class="ln">${l}</span>`:'<span class="ln gap" aria-hidden="true"></span>').join('')}</div>`,card=(title,body,badge='')=>`<article>${badge?`<span class="badge">${badge}</span>`:''}<h2>${title}</h2>${body}</article>`,chips=(ids,repeat='')=>`<div class="accs">${ids.map(i=>`<details class="acc"><summary>${prayers[i][0]}${i===1?repeat:''}</summary>${pbody(i)}</details>`).join('')}</div>`,pbody=i=>{const t=prayers[i][1];return (i===2?'<p class="note red">(밑줄 부분에서 고개를 숙이며)</p>':'')+text(i===2?t.replace('영광이 성부와 성자와 성령께','<u>영광이 성부와 성자와 성령께</u>'):t)};
 function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀':'🌙︎';$('theme').setAttribute('aria-label',dark?'라이트 모드로 변경':'다크 모드로 변경');$('themeSwitch').setAttribute('aria-checked',dark);document.documentElement.style.setProperty('--accent',(dark?darkColors:colors)[active]);save('theme',dark?'dark':'light')}
 function render(i,scroll=true){active=i;theme();$('tabs').innerHTML=names.map((n,j)=>`<button role="tab" aria-selected="${i===j}" class="${i===j?'active':''}" data-tab="${j}">${n}</button>`).join('');let html=`<div class="hero"><b>${marks[i]}</b><br><small>${en[i]}</small><h1>${names[i]}</h1></div>`;if(i===0)html+=prayers.map(([n,t],j)=>card(n,pbody(j),String(j+1).padStart(2,'0'))).join('');else if(i===1){html+=card('시작 기도',text(opening));html+=stations.map(([n,t],j)=>card(n+' 묵상합시다.',text('✝ 주님께서는 십자가로 온 세상을\n구원하셨나이다.\n◎ 예수 그리스도님,'+(j===0?'\n(깊은 절을 하며)\n':' ')+'경배하며 찬송하나이다.\n\n'+t)+'<p class="note">(잠깐 묵상한다.)\n(주님의 기도, 성모송, 영광송.)</p>'+chips([0,1,2])+(j<13?`<p class="note">(제${j+2}처로 가며)\n◎ 어머니께 청하오니……</p>`:''),'제'+(j+1)+'처')).join('')}else{html+=card('시작 기도',text('성호경\n사도신경')+chips([0,1,2,3],' 세번'));html+=mysteries[i-2].map(([n,m],j)=>card(n+' 묵상합시다',`<div class="meditation">${m}</div>`+chips(j===4?[0,1,2,3,4]:[0,1,2,3],' 열번'),(j+1)+'단')).join('')}$('page').innerHTML=html;setupReveal();save('tab',i);$('tabs').querySelector('.active').scrollIntoView({block:'nearest',inline:'nearest'});if(scroll)window.scrollTo(0,0)}
-$('tabs').setAttribute('role','tablist');$('tabs').onclick=e=>{if(e.target.dataset.tab!==undefined)render(Number(e.target.dataset.tab))};$('theme').onclick=$('themeSwitch').onclick=()=>{dark=!dark;theme()};function font(n){size=Math.max(14,Math.min(30,n));document.documentElement.style.setProperty('--size',size+'px');document.documentElement.style.setProperty('--scale',size/18);$('sizeval').textContent=Math.round(size/18*100)+'%';$('minus').disabled=size<=14;$('plus').disabled=size>=30;save('size',size)}$('minus').onclick=()=>font(size-2);$('plus').onclick=()=>font(size+2);$('reset').onclick=()=>font(18);$('page').addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('acc')&&d.open)d.parentElement.querySelectorAll('details.acc[open]').forEach(o=>{if(o!==d)o.open=false})},true);const SITE='https://geulrara.github.io/catholic-prayer/',FILE_OK=true;
+$('tabs').setAttribute('role','tablist');$('tabs').onclick=e=>{if(e.target.dataset.tab!==undefined)render(Number(e.target.dataset.tab))};$('theme').onclick=$('themeSwitch').onclick=()=>{dark=!dark;theme()};function font(n){size=Math.max(14,Math.min(30,n));document.documentElement.style.setProperty('--size',size+'px');document.documentElement.style.setProperty('--scale',size/18);$('sizeval').textContent=Math.round(size/18*100)+'%';$('minus').disabled=size<=14;$('plus').disabled=size>=30;save('size',size)}$('minus').onclick=()=>font(size-2);$('plus').onclick=()=>font(size+2);$('reset').onclick=()=>font(18);
+$('page').addEventListener('toggle',e=>{
+  const d=e.target;
+  if(!d.classList||!d.classList.contains('acc')||!d.open)return;
+  const anchor=d.querySelector('summary')||d;
+  const beforeTop=anchor.getBoundingClientRect().top;
+  d.parentElement.querySelectorAll('details.acc[open]').forEach(o=>{if(o!==d)o.open=false});
+  const diff=anchor.getBoundingClientRect().top-beforeTop;
+  if(diff)window.scrollBy(0,diff);
+},true);
+const SITE='https://geulrara.github.io/catholic-prayer/',FILE_OK=true;
 const ua=navigator.userAgent,isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua),isMobile=isIOS||isAndroid,isMac=!isMobile&&/Mac/.test(navigator.platform||ua);
 let installEvt=null;const inApp=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|; wv\)/i.test(ua);
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;$('saveBtn').hidden=!isMobile||standalone;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const mobileQuery=matchMedia('(max-width: 600px)');
+function canShowSaveButton(){return !standalone&&(isMobile||mobileQuery.matches)}
+function updateSaveButton(){$('saveBtn').hidden=!canShowSaveButton()}
+updateSaveButton();
+if(mobileQuery.addEventListener)mobileQuery.addEventListener('change',updateSaveButton);
+else if(mobileQuery.addListener)mobileQuery.addListener(updateSaveButton);
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if($('installSheet')?.classList.contains('open'))openInstallSheet()});
 addEventListener('appinstalled',()=>{installEvt=null;$('saveBtn').hidden=true;closeInstallSheet()});
 $('top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});function setupReveal(){
@@ -292,7 +308,7 @@ function openInstallSheet(){
 }
 
 function saveShortcutDirect(){
-  if(!isMobile||standalone)return;
+  if(!canShowSaveButton())return;
   if($('installSheet').classList.contains('open'))closeInstallSheet();
   else openInstallSheet();
 }

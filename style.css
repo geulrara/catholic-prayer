@@ -785,7 +785,8 @@ nav button {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 20px
+    margin-top: 20px;
+    overflow-anchor: none
 }
 
 .acc {
