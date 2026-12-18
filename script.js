@@ -170,12 +170,24 @@ io2=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('focus'
 document.querySelectorAll('#page .ln:not(.gap)').forEach(l=>{io1.observe(l);io2.observe(l)})}
 function setReveal(v){reveal=v;save('reveal',v?'on':'off');$('revealSwitch').setAttribute('aria-checked',v);setupReveal()}
 $('revealSwitch').onclick=()=>setReveal(!reveal);$('revealSwitch').setAttribute('aria-checked',reveal);
-const panel=$('a11y'),pbtn=$('a11yBtn');function togglePanel(o){panel.hidden=!o;pbtn.setAttribute('aria-expanded',o)}
-pbtn.onclick=e=>{e.stopPropagation();togglePanel(panel.hidden)};
-document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!pbtn.contains(e.target))togglePanel(false)});
+const panel=$('a11y'),pbtn=$('a11yBtn');
+function syncSheetBodyClass(){
+  const anyOpen=panel.classList.contains('open')||Boolean($('installSheet')?.classList.contains('open'));
+  document.body.classList.toggle('sheet-open',anyOpen);
+}
+function togglePanel(o){
+  if(o)closeInstallSheet();
+  panel.classList.toggle('open',o);
+  panel.setAttribute('aria-hidden',String(!o));
+  pbtn.setAttribute('aria-expanded',String(o));
+  syncSheetBodyClass();
+}
+pbtn.onclick=e=>{e.stopPropagation();togglePanel(!panel.classList.contains('open'))};
+$('a11yClose').onclick=()=>togglePanel(false);
+document.addEventListener('click',e=>{if(panel.classList.contains('open')&&!panel.contains(e.target)&&!pbtn.contains(e.target))togglePanel(false)});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  if(!panel.hidden){togglePanel(false);pbtn.focus()}
+  if(panel.classList.contains('open')){togglePanel(false);pbtn.focus()}
   if($('installSheet')?.classList.contains('open')){closeInstallSheet();$('saveBtn').focus()}
 });
 font(size);render(Math.max(0,Math.min(5,Number(get('tab',0))||0)),false);
@@ -224,10 +236,11 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventLis
 function setInstallSheetOpen(open){
   const sheet=$('installSheet');
   if(!sheet)return;
+  if(open)togglePanel(false);
   sheet.classList.toggle('open',open);
   sheet.setAttribute('aria-hidden',String(!open));
   $('saveBtn').setAttribute('aria-expanded',String(open));
-  document.body.classList.toggle('sheet-open',open);
+  syncSheetBodyClass();
 }
 
 function closeInstallSheet(){

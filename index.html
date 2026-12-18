@@ -20,7 +20,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="기도서">
 <link rel="stylesheet" href="style.css">
-<script defer src="script.js?v=20261218"></script>
+<script defer src="script.js?v=20261218-2"></script>
 </head>
 <body>
 <header>
@@ -39,30 +39,6 @@
     </span>
   </div>
   <nav id="tabs"></nav>
-
-  <section id="a11y" hidden aria-label="접근성 설정">
-    <div class="row">
-      <span class="lbl">글자 크기</span>
-      <span class="ctrl">
-        <button id="minus" class="icon-btn" aria-label="글자 작게">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg>
-        </button>
-        <output id="sizeval" aria-live="polite">100%</output>
-        <button id="plus" class="icon-btn" aria-label="글자 크게">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg>
-        </button>
-        <button id="reset" class="ghost">기본</button>
-      </span>
-    </div>
-    <div class="row">
-      <span class="lbl">다크 모드</span>
-      <button id="themeSwitch" class="switch" role="switch" aria-checked="false" aria-label="다크 모드"><span class="sw"></span></button>
-    </div>
-    <div class="row">
-      <span class="lbl">한 줄씩 읽기 강조<small>스크롤하면 기도문이 한 줄씩 나타납니다</small></span>
-      <button id="revealSwitch" class="switch" role="switch" aria-checked="true" aria-label="한 줄씩 읽기 강조"><span class="sw"></span></button>
-    </div>
-  </section>
 </header>
 
 <main>
@@ -74,10 +50,37 @@
   <br>
   <a class="contact-btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com&amp;su=%EA%B0%80%ED%86%A8%EB%A6%AD%20%EA%B8%B0%EB%8F%84%EC%84%9C%20%EB%AC%B8%EC%9D%98" target="_blank" rel="noopener">문의하기</a>
 </footer>
-<aside id="installSheet" class="install-sheet" aria-label="바탕화면 저장 안내" aria-hidden="true">
-  <div class="install-sheet-head">
-    <strong id="installTitle" class="install-sheet-title">홈 화면에 추가</strong>
-    <button id="installClose" class="install-sheet-close" type="button" aria-label="안내 닫기">닫기</button>
+<section id="a11y" class="bottom-sheet a11y-sheet" aria-label="접근성 설정" aria-hidden="true">
+  <div class="sheet-head">
+    <strong class="sheet-title">접근성 설정</strong>
+    <button id="a11yClose" class="sheet-close" type="button" aria-label="접근성 설정 닫기">닫기</button>
+  </div>
+  <div class="row">
+    <span class="lbl">글자 크기</span>
+    <span class="ctrl">
+      <button id="minus" class="icon-btn" aria-label="글자 작게">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6"/></svg>
+      </button>
+      <output id="sizeval" aria-live="polite">100%</output>
+      <button id="plus" class="icon-btn" aria-label="글자 크게">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg>
+      </button>
+      <button id="reset" class="ghost">기본</button>
+    </span>
+  </div>
+  <div class="row">
+    <span class="lbl">다크 모드</span>
+    <button id="themeSwitch" class="switch" role="switch" aria-checked="false" aria-label="다크 모드"><span class="sw"></span></button>
+  </div>
+  <div class="row">
+    <span class="lbl">한 줄씩 읽기 강조<small>스크롤하면 기도문이 한 줄씩 나타납니다</small></span>
+    <button id="revealSwitch" class="switch" role="switch" aria-checked="true" aria-label="한 줄씩 읽기 강조"><span class="sw"></span></button>
+  </div>
+</section>
+<aside id="installSheet" class="bottom-sheet install-sheet" aria-label="바탕화면 저장 안내" aria-hidden="true">
+  <div class="sheet-head">
+    <strong id="installTitle" class="sheet-title">홈 화면에 추가</strong>
+    <button id="installClose" class="sheet-close" type="button" aria-label="안내 닫기">닫기</button>
   </div>
   <p id="installStatus" class="install-sheet-desc" role="status" aria-live="polite"></p>
   <div id="installActions" class="install-sheet-actions">
