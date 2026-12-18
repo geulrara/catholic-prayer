@@ -6,7 +6,24 @@
     --border: #e7e1d7;
     --accent: #92764e;
     --tab-scroll-thumb: #b6aea1;
-    --size: 16px
+    --size: 16px;
+    --sheet-bg: #ffffff;
+    --sheet-text: #2a2622;
+    --sheet-muted: #6b645c;
+    --sheet-border: #e2dcd2;
+    --sheet-row-border: #ece7df;
+    --sheet-ctrl-bg: color-mix(in srgb,var(--accent) 12%,#ffffff);
+    --sheet-ctrl-hover: var(--accent);
+    --sheet-ctrl-border: color-mix(in srgb,var(--accent) 45%,#ffffff);
+    --sheet-ctrl-text: var(--accent);
+    --sheet-ctrl-hover-text: #ffffff;
+    --sheet-switch-off: color-mix(in srgb,var(--accent) 22%,#ffffff);
+    --sheet-primary-bg: var(--accent);
+    --sheet-primary-hover: color-mix(in srgb,var(--accent) 88%,#000000);
+    --sheet-primary-text: #ffffff;
+    --sheet-focus: var(--accent);
+    --sheet-shadow: 0 -10px 30px rgb(0 0 0 / 12%);
+    --sheet-drop-shadow: 0 12px 32px rgb(0 0 0 / 14%)
 }
 
 * {
@@ -28,6 +45,23 @@ body.dark {
     --muted: #bcb4aa;
     --border: #424244;
     --tab-scroll-thumb: #706d69;
+    --sheet-bg: #1e2b3a;
+    --sheet-text: #f3f7fb;
+    --sheet-muted: #c2d1e0;
+    --sheet-border: #3c5068;
+    --sheet-row-border: rgb(255 255 255 / 14%);
+    --sheet-ctrl-bg: color-mix(in srgb,var(--accent) 16%,transparent);
+    --sheet-ctrl-hover: var(--accent);
+    --sheet-ctrl-border: color-mix(in srgb,var(--accent) 55%,transparent);
+    --sheet-ctrl-text: var(--accent);
+    --sheet-ctrl-hover-text: #18191b;
+    --sheet-switch-off: color-mix(in srgb,var(--accent) 22%,transparent);
+    --sheet-primary-bg: var(--accent);
+    --sheet-primary-hover: color-mix(in srgb,var(--accent) 88%,#ffffff);
+    --sheet-primary-text: #18191b;
+    --sheet-focus: var(--accent);
+    --sheet-shadow: 0 -10px 32px rgb(0 0 0 / 55%);
+    --sheet-drop-shadow: 0 14px 36px rgb(0 0 0 / 50%);
     color-scheme: dark
 }
 
@@ -107,7 +141,7 @@ nav button.active {
 }
 
 main {
-    max-width: 9400px;
+    max-width: 940px;
     margin: auto;
     padding: 20px
 }
@@ -237,23 +271,17 @@ footer .contact-btn:focus-visible {
     width: min(100%, 640px);
     margin: 0 auto;
     padding: 20px 22px calc(22px + env(safe-area-inset-bottom, 0px));
-    background: #243447;
-    color: #f7f9fc;
-    border: 1px solid #3c5068;
+    background: var(--sheet-bg);
+    color: var(--sheet-text);
+    border: 1px solid var(--sheet-border);
     border-bottom: 0;
     border-radius: 22px 22px 0 0;
-    box-shadow: 0 -10px 30px rgb(15 23 42 / 26%);
+    box-shadow: var(--sheet-shadow);
     transform: translateY(100%);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, visibility .32s
-}
-
-body.dark .bottom-sheet {
-    background: #2e4057;
-    border-color: #4d6785;
-    box-shadow: 0 -10px 32px rgb(0 0 0 / 55%)
 }
 
 .bottom-sheet.open {
@@ -274,14 +302,14 @@ body.dark .bottom-sheet {
 .sheet-title {
     font-size: 17px;
     line-height: 1.4;
-    color: #ffffff
+    color: var(--sheet-text)
 }
 
 .sheet-close {
     flex: none;
-    background: transparent;
-    color: #dce5ef;
-    border: 1px solid rgb(255 255 255 / 28%);
+    background: var(--sheet-ctrl-bg);
+    color: var(--sheet-ctrl-text);
+    border: 1px solid var(--sheet-ctrl-border);
     border-radius: 999px;
     padding: 6px 14px;
     font-size: 14px;
@@ -290,13 +318,14 @@ body.dark .bottom-sheet {
 
 .sheet-close:hover,
 .sheet-close:focus-visible {
-    background: rgb(255 255 255 / 12%);
-    color: #ffffff
+    background: var(--sheet-ctrl-hover);
+    border-color: var(--accent);
+    color: var(--sheet-ctrl-hover-text)
 }
 
 .install-sheet-desc {
     margin: 0;
-    color: #d7e1ec;
+    color: var(--sheet-muted);
     font-size: calc(15px * var(--scale));
     line-height: 1.6;
     word-break: keep-all
@@ -316,19 +345,19 @@ body.dark .bottom-sheet {
     padding: 10px 16px;
     border: 0;
     border-radius: 12px;
-    background: #ffffff;
-    color: #1f2e3f;
+    background: var(--sheet-primary-bg);
+    color: var(--sheet-primary-text);
     font-size: 16px;
     font-weight: bold
 }
 
 .install-sheet-btn:hover,
 .install-sheet-btn:focus-visible {
-    background: #e9eff6
+    background: var(--sheet-primary-hover)
 }
 
 .bottom-sheet button:focus-visible {
-    outline: 2px solid #b8d4f5;
+    outline: 2px solid var(--sheet-focus);
     outline-offset: 2px
 }
 
@@ -397,6 +426,12 @@ button:focus-visible {
     gap: 8px
 }
 
+.a11y-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center
+}
+
 .brand button {
     font-size: 15px;
     font-weight: normal
@@ -439,8 +474,29 @@ button:disabled {
     cursor: not-allowed
 }
 
+#a11y {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 20;
+    width: min(340px,calc(100vw - 32px));
+    background: var(--sheet-bg);
+    color: var(--sheet-text);
+    border: 1px solid var(--sheet-border);
+    border-radius: 18px;
+    padding: 8px 18px;
+    box-shadow: var(--sheet-drop-shadow);
+    font-weight: normal;
+    text-align: left;
+    display: none
+}
+
+#a11y.open {
+    display: block
+}
+
 #a11y .sheet-head {
-    margin-bottom: 4px
+    display: none
 }
 
 #a11y .row {
@@ -448,25 +504,25 @@ button:disabled {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    padding: 12px 0
+    padding: 14px 0
 }
 
 #a11y .row+.row {
-    border-top: 1px solid rgb(255 255 255 / 14%)
+    border-top: 1px solid var(--sheet-row-border)
 }
 
 #a11y .lbl {
     font-size: 15px;
     font-weight: bold;
     line-height: 1.4;
-    color: #ffffff
+    color: var(--sheet-text)
 }
 
 #a11y .lbl small {
     display: block;
     font-weight: normal;
     font-size: 12px;
-    color: #c8d5e3;
+    color: var(--sheet-muted);
     margin-top: 2px
 }
 
@@ -476,37 +532,46 @@ button:disabled {
     gap: 6px
 }
 
-#a11y .icon-btn {
-    background: rgb(255 255 255 / 10%);
-    border-color: rgb(255 255 255 / 24%);
-    color: #ffffff
+#a11y .icon-btn,
+#a11y .ghost {
+    background: var(--sheet-ctrl-bg);
+    border-color: var(--sheet-ctrl-border);
+    color: var(--sheet-ctrl-text)
 }
 
-#a11y .icon-btn:hover:not(:disabled) {
-    background: rgb(255 255 255 / 18%)
+#a11y .ghost {
+    font-size: 13px;
+    padding: 6px 10px
+}
+
+#a11y .sheet-close {
+    font-size: 14px;
+    padding: 6px 14px
+}
+
+#a11y .icon-btn:hover:not(:disabled),
+#a11y .ghost:hover,
+#a11y .sheet-close:hover {
+    background: var(--sheet-ctrl-hover);
+    border-color: var(--accent);
+    color: var(--sheet-ctrl-hover-text)
+}
+
+#a11y button:focus-visible {
+    outline: 2px solid var(--sheet-focus);
+    outline-offset: 2px
 }
 
 #sizeval {
     min-width: 46px;
     text-align: center;
     font-size: 16px;
-    color: #e2ebf3
+    color: var(--sheet-muted)
 }
 
 .ghost {
     font-size: 13px;
     padding: 6px 10px
-}
-
-#a11y .ghost {
-    background: transparent;
-    color: #dce5ef;
-    border-color: rgb(255 255 255 / 28%)
-}
-
-#a11y .ghost:hover {
-    background: rgb(255 255 255 / 12%);
-    color: #ffffff
 }
 
 .switch {
@@ -516,8 +581,8 @@ button:disabled {
     padding: 0;
     border-radius: 15px;
     position: relative;
-    background: rgb(255 255 255 / 22%);
-    border-color: rgb(255 255 255 / 28%)
+    background: var(--sheet-switch-off);
+    border-color: var(--sheet-ctrl-border)
 }
 
 .switch .sw {
@@ -571,7 +636,7 @@ body.reveal main .text .ln.seen.focus {
 }
 
 @media(prefers-reduced-motion:reduce) {
-    .ln,.switch .sw,.bottom-sheet,#top {
+    .ln,.switch .sw,.bottom-sheet,#a11y,#top {
         transition: none!important;
         transform: none!important
     }
@@ -586,100 +651,50 @@ body.reveal main .text .ln.seen.focus {
         opacity: 0;
         pointer-events: none
     }
-}
 
-@media(min-width: 601px) {
-    #a11y.bottom-sheet {
-        position: absolute;
-        top: calc(100% + 8px);
-        right: 16px;
-        left: auto;
-        bottom: auto;
-        z-index: auto;
-        width: min(340px, calc(100vw - 32px));
-        margin: 0;
-        padding: 8px 18px;
-        background: var(--surface);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        box-shadow: 0 12px 36px #0003;
-        transform: none;
+    #a11y {
+        display: block;
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 20;
+        width: min(100%, 640px);
+        margin: 0 auto;
+        padding: 20px 22px calc(22px + env(safe-area-inset-bottom, 0px));
+        background: var(--sheet-bg);
+        color: var(--sheet-text);
+        border: 1px solid var(--sheet-border);
+        border-bottom: 0;
+        border-radius: 22px 22px 0 0;
+        box-shadow: var(--sheet-shadow);
+        transform: translateY(100%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, visibility .32s
+    }
+
+    #a11y.open {
+        transform: translateY(0);
         opacity: 1;
         visibility: visible;
-        pointer-events: auto;
-        transition: none;
-        display: none
-    }
-
-    body.dark #a11y.bottom-sheet {
-        background: var(--surface);
-        border-color: var(--border);
-        box-shadow: 0 12px 36px #0003
-    }
-
-    #a11y.bottom-sheet.open {
-        display: block
+        pointer-events: auto
     }
 
     #a11y .sheet-head {
-        display: none
+        display: flex;
+        margin-bottom: 4px
     }
 
     #a11y .row {
-        padding: 14px 0
-    }
-
-    #a11y .row+.row {
-        border-top-color: var(--border)
-    }
-
-    #a11y .lbl {
-        color: var(--text)
-    }
-
-    #a11y .lbl small {
-        color: var(--muted)
-    }
-
-    #a11y .icon-btn {
-        background: var(--surface);
-        border-color: var(--border);
-        color: inherit
-    }
-
-    #a11y .icon-btn:hover:not(:disabled) {
-        background: var(--surface)
-    }
-
-    #a11y #sizeval {
-        color: var(--muted)
-    }
-
-    #a11y .ghost {
-        background: var(--surface);
-        color: inherit;
-        border-color: var(--border)
-    }
-
-    #a11y .ghost:hover {
-        background: var(--surface);
-        color: inherit
-    }
-
-    #a11y .switch {
-        background: var(--border);
-        border-color: var(--border)
-    }
-
-    #a11y .switch[aria-checked=true] {
-        background: var(--accent);
-        border-color: var(--accent)
+        padding: 12px 0
     }
 
     #a11y button:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 0
+        outline: 2px solid var(--sheet-focus);
+        outline-offset: 2px
     }
 }
 
