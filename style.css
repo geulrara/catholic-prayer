@@ -107,9 +107,9 @@ nav button.active {
 }
 
 main {
-    max-width: 900px;
+    max-width: 9400px;
     margin: auto;
-    padding: 16px
+    padding: 20px
 }
 
 .tools {
@@ -330,11 +330,6 @@ body.dark .bottom-sheet {
 .bottom-sheet button:focus-visible {
     outline: 2px solid #b8d4f5;
     outline-offset: 2px
-}
-
-body.sheet-open #top {
-    opacity: 0;
-    pointer-events: none
 }
 
 #top {
@@ -585,6 +580,106 @@ body.reveal main .text .ln.seen.focus {
 @media(max-width: 600px) {
     .a11y-btn {
         padding: 0 11px
+    }
+
+    body.sheet-open #top {
+        opacity: 0;
+        pointer-events: none
+    }
+}
+
+@media(min-width: 601px) {
+    #a11y.bottom-sheet {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 16px;
+        left: auto;
+        bottom: auto;
+        z-index: auto;
+        width: min(340px, calc(100vw - 32px));
+        margin: 0;
+        padding: 8px 18px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 12px 36px #0003;
+        transform: none;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: none;
+        display: none
+    }
+
+    body.dark #a11y.bottom-sheet {
+        background: var(--surface);
+        border-color: var(--border);
+        box-shadow: 0 12px 36px #0003
+    }
+
+    #a11y.bottom-sheet.open {
+        display: block
+    }
+
+    #a11y .sheet-head {
+        display: none
+    }
+
+    #a11y .row {
+        padding: 14px 0
+    }
+
+    #a11y .row+.row {
+        border-top-color: var(--border)
+    }
+
+    #a11y .lbl {
+        color: var(--text)
+    }
+
+    #a11y .lbl small {
+        color: var(--muted)
+    }
+
+    #a11y .icon-btn {
+        background: var(--surface);
+        border-color: var(--border);
+        color: inherit
+    }
+
+    #a11y .icon-btn:hover:not(:disabled) {
+        background: var(--surface)
+    }
+
+    #a11y #sizeval {
+        color: var(--muted)
+    }
+
+    #a11y .ghost {
+        background: var(--surface);
+        color: inherit;
+        border-color: var(--border)
+    }
+
+    #a11y .ghost:hover {
+        background: var(--surface);
+        color: inherit
+    }
+
+    #a11y .switch {
+        background: var(--border);
+        border-color: var(--border)
+    }
+
+    #a11y .switch[aria-checked=true] {
+        background: var(--accent);
+        border-color: var(--accent)
+    }
+
+    #a11y button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 0
     }
 }
 
