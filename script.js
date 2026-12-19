@@ -200,7 +200,11 @@ function togglePanel(o){
 }
 pbtn.onclick=e=>{e.stopPropagation();togglePanel(!panel.classList.contains('open'))};
 $('a11yClose').onclick=()=>togglePanel(false);
-document.addEventListener('click',e=>{if(panel.classList.contains('open')&&!panel.contains(e.target)&&!pbtn.contains(e.target))togglePanel(false)});
+document.addEventListener('click',e=>{
+  if(panel.classList.contains('open')&&!panel.contains(e.target)&&!pbtn.contains(e.target))togglePanel(false);
+  const sheet=$('installSheet');
+  if(sheet?.classList.contains('open')&&!sheet.contains(e.target)&&!$('saveBtn').contains(e.target))closeInstallSheet();
+});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   if(panel.classList.contains('open')){togglePanel(false);pbtn.focus()}
